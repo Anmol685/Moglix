@@ -1,18 +1,41 @@
-# Longest Valid Parentheses
+import java.util.Scanner;
+import java.util.Stack;
 
-## Problem
-Given a string containing only '(' and ')', return the length of the longest valid parentheses substring.
+public class Main {
 
-## Approach
-- Use a stack to store indices.
-- Initialize the stack with -1.
-- Push indices of '('.
-- For ')', pop the stack.
-- If the stack becomes empty, push the current index.
-- Otherwise, calculate the current valid substring length.
+    public static int longestValidParentheses(String s) {
+        Stack<Integer> stack = new Stack<>();
+        stack.push(-1);
 
-## Time Complexity
-O(n)
+        int maxLength = 0;
 
-## Space Complexity
-O(n)
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(') {
+                stack.push(i);
+            } else {
+                stack.pop();
+
+                if (stack.isEmpty()) {
+                    stack.push(i);
+                } else {
+                    maxLength = Math.max(maxLength, i - stack.peek());
+                }
+            }
+        }
+
+        return maxLength;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the parentheses string: ");
+        String s = sc.nextLine();
+
+        int result = longestValidParentheses(s);
+
+        System.out.println("Length of longest valid parentheses substring: " + result);
+
+        sc.close();
+    }
+}
